@@ -24,6 +24,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
 
     device = SurplifeLights(ble_device, entry.title)
+    device.link.resolve = lambda: bluetooth.async_ble_device_from_address(
+        hass, address, connectable=True
+    )
     device.link.idle_seconds = max(
         1, int(entry.options.get(CONF_DISCONNECT_DELAY, IDLE_DISCONNECT_SECONDS))
     )

@@ -67,3 +67,7 @@ SURPLIFE_SCENES: dict[str, tuple[int, list[Color]]] = {
                        (180.0, 100.0, 100.0), (240.0, 100.0, 100.0), (300.0, 100.0, 100.0)]),
 }
 SURPLIFE_SCENE_BY_ID = {0x66: "Christmas", 0x65: "Rainbow"}
+
+# Connection attempts per command. Each failed attempt through an ESPHome proxy can take
+# ~20 s and holds that proxy's queue, so give up sooner than bleak-retry-connector's 4.
+CONNECT_ATTEMPTS = 3
