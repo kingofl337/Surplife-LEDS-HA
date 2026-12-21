@@ -17,5 +17,5 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/kingofl337/Surplife-LEDS-HA/issues",
   "requirements": [],
-  "version": "0.5.1"
+  "version": "0.5.2"
 }

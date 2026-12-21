@@ -7,6 +7,7 @@ from typing import Any
 
 from bleak.backends.device import BLEDevice
 from bleak.exc import BleakError
+from homeassistant.util import dt as dt_util
 
 from . import protocol as p
 from .base import LightDevice, dim
@@ -92,8 +93,11 @@ class SurplifeLights(LightDevice):
             _LOGGER.debug("%s: no status notifications: %s", self.name, err)
         self._seq = 0
         self._last_frame = None
-        # Same opening the Surplife app uses: set the clock, then ask for status
-        await self._write(client, p.cmd_set_time())
+        # Same opening the Surplife app uses: set the clock, then ask for status.
+        # Use HA's configured time zone: the controller runs its own on/off timers
+        # (set in the Surplife app) from this clock, and the HA container's system
+        # time is usually UTC, which would fire those timers hours early.
+        await self._write(client, p.cmd_set_time(dt_util.now()))
         await self._write(client, p.cmd_status())
         _LOGGER.debug("%s: ready, %d-byte chunks", self.name, self._chunk)
 
